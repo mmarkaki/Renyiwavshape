@@ -56,23 +56,83 @@ def main(config: DictConfig) -> None:
     encoder_model.to(device)
     print(encoder_model)
 
-    # Load the dataset
-    # Create random data
-    embeddings = torch.tensor(
-        np.load(config.dataset.train_embeddings_path), dtype=torch.float32
-    )
-    label2 = torch.tensor(
-        np.load(config.dataset.train_label1_path), dtype=torch.float32
-    )
-    label1 = torch.tensor(
-        np.load(config.dataset.train_label2_path), dtype=torch.float32
-    )
+    # Load the dataset using the proper data loading mechanism
+    dataset_name = config.dataset.dataset_name
+    
+    if dataset_name == "mnli":
+        from src.data.mnli import load_mnli
+        from src.utils.config import MNLICombinationType
+        
+        print("Loading MNLI dataset...")
+        train_dataset, validation_dataset = load_mnli(
+            data_loc=Path(config.dataset.dataset_loc),
+            st_model_name=config.dataset.st_model_name,
+            device=device,
+            combination_type=MNLICombinationType(config.dataset.combination_type),
+        )
+    elif dataset_name == "expresso":
+        from src.data.expresso import load_expresso
+        
+        print("Loading Expresso dataset...")
+        train_dataset, validation_dataset = load_expresso(
+            data_loc=Path(config.dataset.dataset_loc),
+            device=device,
+        )
+    elif dataset_name == "content":
+        from src.data.content import load_content
+        
+        print("Loading Content dataset...")
+        embeddings_path = Path(config.dataset.dataset_loc) / "facodec_content_embeddings.npy"
+        emotion_labels_path = Path(config.dataset.dataset_loc) / "emotion_labels.npy"
+        speaker_labels_path = Path(config.dataset.dataset_loc) / "speaker_labels.npy"
+        
+        train_dataset = load_content(
+            embeddings_path=embeddings_path,
+            label1_path=speaker_labels_path,  # speaker labels (public)
+            label2_path=emotion_labels_path,  # emotion labels (private)
+            transform=None,
+        )
+        validation_dataset = train_dataset  # Use same dataset for validation
+    elif dataset_name == "prosody":
+        from src.data.prosody import load_prosody
+        
+        print("Loading Prosody dataset...")
+        embeddings_path = Path(config.dataset.dataset_loc) / "facodec_prosody_embeddings.npy"
+        emotion_labels_path = Path(config.dataset.dataset_loc) / "emotion_labels.npy"
+        speaker_labels_path = Path(config.dataset.dataset_loc) / "speaker_labels.npy"
+        
+        train_dataset = load_prosody(
+            embeddings_path=embeddings_path,
+            emotion_labels_path=emotion_labels_path,  # emotion labels (utility/public)
+            speaker_labels_path=speaker_labels_path,  # speaker labels (privacy/private)
+            transform=None,
+        )
+        validation_dataset = train_dataset  # Use same dataset for validation
+    elif dataset_name == "timbre_opposite":
+        from src.data.timbre_opposite import load_timbre_opposite
+        
+        print("Loading Timbre Opposite dataset...")
+        embeddings_path = Path(config.dataset.dataset_loc) / "facodec_embeddings.npy"
+        emotion_labels_path = Path(config.dataset.dataset_loc) / "emotion_labels.npy"
+        speaker_labels_path = Path(config.dataset.dataset_loc) / "speaker_labels.npy"
+        
+        train_dataset = load_timbre_opposite(
+            embeddings_path=embeddings_path,
+            emotion_labels_path=emotion_labels_path,  # emotion labels (utility/public)
+            speaker_labels_path=speaker_labels_path,  # speaker labels (privacy/private)
+            transform=None,
+        )
+        validation_dataset = train_dataset  # Use same dataset for validation
+    else:
+        raise ValueError(f"Unsupported dataset: {dataset_name}")
+    
+    # Use training dataset for now
+    _dataset = train_dataset
     print(
-        embeddings.shape,
-        label1.shape,
-        label2.shape,
+        f"Dataset loaded: {_dataset.embeddings.shape}, "
+        f"label1: {_dataset.label1.shape}, "
+        f"label2: {_dataset.label2.shape}"
     )
-    _dataset = TexShapeDataset(embeddings=embeddings, label1=label1, label2=label2)
 
     # Set the mine batch size
     if experiment_params.mine_params.mine_batch_size == -1:

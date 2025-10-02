@@ -106,11 +106,6 @@ def main(config: DictConfig) -> None:
         include_utility=True,
         gradient_batch_size=1,
     )
-    
-    # Save the final encoder model
-    final_encoder_path = experiment_dir_path / "encoder.pt"
-    torch.save(encoder_model.state_dict(), final_encoder_path)
-    logging.info(f"Final encoder saved to {final_encoder_path}")
 
 
 if __name__ == "__main__":

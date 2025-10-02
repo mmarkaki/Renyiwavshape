@@ -86,7 +86,8 @@ def main(config: DictConfig):
     test_label2_path = "data/test_age_labels.npy"
     test_label1_path = "data/test_gender_labels.npy"
     encoder_model_weights_path = (
-        "exps/training/2025-02-12_20-43-08/encoder_weights/model_2.pt"
+        #"exps/training/2025-02-12_20-43-08/encoder_weights/model_2.pt"
+        "exps/training/2025-07-30_12-34-49/encoder_weights/model_49.pt"
     )
 
     experiment_params: ExperimentParams = load_experiment_params(config)
