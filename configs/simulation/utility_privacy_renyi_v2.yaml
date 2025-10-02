@@ -1,0 +1,24 @@
+# Configuration for WavShape with Rényi MINE v2 estimators
+
+experiment_type: "utility+privacy" # Fixed experiment type
+beta: 1.0  # Privacy-utility trade-off parameter
+
+mine:
+  utility_stats_network_model_name: "Renyi_MINE_v2"
+  utility_stats_network_model_params: {in_dim: 65, hidden_dims: [64, 32]}
+  privacy_stats_network_model_name: "Renyi_MINE_v2"
+  privacy_stats_network_model_params: {in_dim: 77, hidden_dims: [64, 32]}
+  use_prev_epochs_mi_model: false
+  mine_batch_size: -1 # -1 means all data
+  mine_epochs_privacy: -1
+  mine_epochs_utility: -1
+  mine_trainer_patience: 200
+
+# Renyi MINE v2 specific parameters
+renyi_v2:
+  beta_values: [0.1]  # Optimal beta from our analysis
+  hidden_size: 128
+  hidden_size_ext: 64
+  var_flag: true
+  lambda_gp: 10.0  # Gradient penalty weight
+  lambda_VR: 0.01  # Variance regularization weight

@@ -1,0 +1,7 @@
+encoder_model_name: "DenseEncoder"
+encoder_model_params:
+  in_dim: 256  # FACodec timbre embedding dimension
+  hidden_dims: [128, 64]
+  out_dim: 32  # Smaller output dimension for timbre features
+num_enc_epochs: 20
+encoder_learning_rate: 0.001

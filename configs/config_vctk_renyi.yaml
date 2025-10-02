@@ -1,0 +1,50 @@
+# @package _global_
+
+defaults:
+  - dataset: vctk
+  - encoder: whisper
+  - simulation: utility_privacy_renyi
+
+# Device configuration
+device_idx: 0
+
+# Experiment parameters
+experiment_params:
+  experiment_dir_path: "exps/training"
+  dataset_params:
+    dataset_name: "vctk"
+    dataset_loc: "/home/mmarkaki/mutualInfoPlaachtaa/wavshape-main/data/vctk_real_demographics"
+    st_model_name: "whisper-base"
+  
+  encoder_params:
+    encoder_model_name: "DenseEncoder"
+    encoder_model_params:
+      in_dim: 512  # Whisper embedding dimension
+      hidden_dims: [256, 128]
+      out_dim: 64  # Dimension of output embeddings
+      dropout_rate: 0.1
+    encoder_batch_size: 32
+    encoder_learning_rate: 0.001
+  
+  mine_params:
+    mine_batch_size: -1  # Use all data
+    mine_epochs_utility: -1
+    mine_epochs_privacy: -1
+    mine_trainer_patience: 200
+  
+  # Rényi MINE specific parameters
+  mine_type: "r_mine_var_v3"
+  beta_values: [0.5, 1.0, 2.0]
+  hidden_size: 128
+  hidden_size_ext: 64
+  var_flag: true
+  lambda_VR: 0.1
+  
+  beta: 0.5  # Weight for utility vs privacy trade-off
+
+# Hydra configuration
+hydra:
+  run:
+    dir: ${experiment_params.experiment_dir_path}/${now:%Y-%m-%d_%H-%M-%S}
+  job:
+    chdir: false

@@ -1,0 +1,24 @@
+# Configuration for WavShape with Rényi MINE v3 estimators
+
+experiment_type: "utility+privacy"
+
+mine:
+  utility_stats_network_model_name: "Renyi_MINE_v3"
+  utility_stats_network_model_params: {in_dim: 65, hidden_dims: [64, 32]}
+  privacy_stats_network_model_name: "Renyi_MINE_v3"
+  privacy_stats_network_model_params: {in_dim: 77, hidden_dims: [64, 32]}
+  use_prev_epochs_mi_model: false
+  mine_batch_size: -1 # -1 means all data
+  mine_epochs_privacy: -1
+  mine_epochs_utility: -1
+  mine_trainer_patience: 200
+
+# Rényi MINE specific parameters
+mine_type: "r_mine_var_v3"  # Options: "r_mine_var_v1", "r_mine_var_v2", "r_mine_var_v3"
+beta_values: [0.5, 1.0, 2.0]  # Beta values for Rényi divergence
+hidden_size: 128  # Hidden layer size for MINE network
+hidden_size_ext: 64  # Hidden layer size for external network (v2, v3)
+var_flag: true  # Whether to use variance reduction
+lambda_VR: 0.1  # Variance reduction penalty weight
+
+beta: 0.5  # Weight for utility vs privacy trade-off

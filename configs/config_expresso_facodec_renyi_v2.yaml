@@ -1,0 +1,10 @@
+defaults:
+  - encoder: facodec
+  - simulation: utility_privacy_renyi_v2
+  - dataset: expresso_facodec
+
+device_idx: 0
+
+hydra:
+  run:
+    dir: ./exps/training/expresso_facodec_renyi_v2_${now:%Y-%m-%d}_${now:%H-%M-%S}

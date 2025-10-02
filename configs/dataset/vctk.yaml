@@ -1,0 +1,3 @@
+dataset_name: "vctk"
+dataset_loc: "data/vctk_real_demographics"
+st_model_name: "whisper-base"  # We're using Whisper features, not sentence transformers

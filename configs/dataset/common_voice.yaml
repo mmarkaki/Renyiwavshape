@@ -1,0 +1,3 @@
+dataset_name: "common_voice"
+dataset_loc: "data/common_voice"
+st_model_name: "whisper-base"  # We're using Whisper features, not sentence transformers

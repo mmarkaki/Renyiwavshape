@@ -1,0 +1,10 @@
+defaults:
+  - encoder: whisper
+  - simulation: utility_privacy
+  - dataset: vctk_manual
+
+device_idx: 0
+
+hydra:
+  run:
+    dir: ./exps/training/${now:%Y-%m-%d}_${now:%H-%M-%S}

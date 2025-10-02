@@ -1,0 +1,90 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyTorch
+*.pth
+*.pt
+*.ckpt
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Environment
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Large data files
+*.zip
+*.tar.gz
+*.rar
+VCTK-Corpus/
+*.flac
+*.wav
+*.mp3
+
+# Large model files
+*.pth
+*.pt
+*.ckpt
+
+# Large CSV files
+*.csv
+
+# Large image files
+*.png
+*.jpg
+*.jpeg
+*.pdf
+
+# Results and outputs
+exps/
+comparison_results/
+figures/
+figures_paper_format/
+figures_real_data/
+mi_comparison_clean/
+
+# Temporary files
+*.tmp
+*.temp

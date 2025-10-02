@@ -1,0 +1,3 @@
+dataset_name: "expresso_facodec"
+dataset_loc: "data/expresso_facodec"
+st_model_name: "facodec"  # FACodec for timbre embeddings
